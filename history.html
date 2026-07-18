@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}Your History{% endblock %}
+{% block content %}
+
+<div class="max-w-4xl mx-auto px-6 py-14">
+
+  <div class="flex items-center justify-between mb-8 animate-fade-up">
+    <div>
+      <h1 class="text-3xl font-display font-bold text-ink mb-1">Your recommendations</h1>
+      <p class="text-slate-500 text-sm">All predictions saved under your account</p>
+    </div>
+    <a href="{{ url_for('category') }}" class="btn-primary text-sm px-5 py-2.5">+ New search</a>
+  </div>
+
+  {% if rows %}
+  <div class="space-y-4">
+    {% for r in rows %}
+    {% set platform_colors = {
+      'amazon':   '#FF9900',
+      'flipkart': '#2874F0',
+      'nykaa':    '#FC2779',
+    } %}
+    {% set cat_icons = {'cloth':'👗','footwear':'👟','cosmetics':'✨'} %}
+
+    <div class="card p-5 flex items-center gap-5 hover:shadow-md transition animate-fade-up"
+         style="animation-delay:{{ loop.index0 * 50 }}ms">
+
+      <!-- Icon -->
+      <div class="w-12 h-12 rounded-xl bg-slate-50 flex items-center justify-center text-2xl flex-shrink-0">
+        {{ cat_icons.get(r.category, '🛒') }}
+      </div>
+
+      <!-- Info -->
+      <div class="flex-1 min-w-0">
+        <div class="flex items-center gap-2 mb-0.5">
+          <span class="font-semibold text-ink text-sm truncate">{{ r.prediction }}</span>
+        </div>
+        <div class="flex items-center gap-3 text-xs text-slate-400">
+          <span class="capitalize">{{ r.category }}</span>
+          <span>·</span>
+          <span class="font-medium" style="color:{{ platform_colors.get(r.platform, '#64748B') }}">
+            {{ r.platform|title if r.platform else '—' }}
+          </span>
+          <span>·</span>
+          <span>{{ r.submitted_at }}</span>
+        </div>
+        {% if r.params %}
+        <div class="flex flex-wrap gap-1 mt-1.5">
+          {% for k, v in r.params.items() %}
+          {% if v and k != 'brand_pref' %}
+          <span class="text-xs bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full capitalize">
+            {{ v }}
+          </span>
+          {% endif %}
+          {% endfor %}
+        </div>
+        {% endif %}
+      </div>
+
+      <!-- Score -->
+      <div class="text-right flex-shrink-0">
+        <div class="text-lg font-display font-bold text-green-600">{{ r.score }}%</div>
+        <div class="text-xs text-slate-400">match</div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="text-center text-xs text-slate-400 mt-6">
+    Showing last 20 searches · All data saved to <code class="bg-slate-100 px-1 rounded">data/submissions.xlsx</code>
+  </div>
+
+  {% else %}
+  <div class="text-center py-20 animate-fade-in">
+    <div class="text-5xl mb-4">🛍</div>
+    <h2 class="font-display text-xl font-bold text-ink mb-2">No recommendations yet</h2>
+    <p class="text-slate-500 text-sm mb-6">Start a search to see your AI-generated product suggestions here.</p>
+    <a href="{{ url_for('category') }}" class="btn-primary inline-block">Get started →</a>
+  </div>
+  {% endif %}
+
+</div>
+{% endblock %}

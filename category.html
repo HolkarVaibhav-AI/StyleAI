@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Choose Category{% endblock %}
+{% block content %}
+
+<div class="max-w-3xl mx-auto px-6 py-16">
+
+  <!-- Header -->
+  <div class="text-center mb-12 animate-fade-up">
+    <div class="inline-flex items-center gap-2 bg-brand-50 text-brand-700 text-xs font-semibold px-3 py-1.5 rounded-full mb-4">
+      Step 1 of 3
+    </div>
+    <h1 class="text-4xl font-display font-bold text-ink mb-3">What are you shopping for?</h1>
+    <p class="text-slate-500 text-base">Choose a category to get AI-powered product suggestions</p>
+  </div>
+
+  <!-- Step dots -->
+  <div class="flex items-center justify-center gap-2 mb-12">
+    <div class="step-dot active"></div>
+    <div class="h-px w-8 bg-slate-200"></div>
+    <div class="step-dot"></div>
+    <div class="h-px w-8 bg-slate-200"></div>
+    <div class="step-dot"></div>
+  </div>
+
+  <!-- Category Cards -->
+  <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+
+    {% set cats = [
+      ('cloth',    '👗', 'Clothing',  'Kurtas, dresses, shirts, ethnic wear & more', '#EFF6FF', '#1E3A5F', 'Amazon · Flipkart'),
+      ('footwear', '👟', 'Footwear',  'Sneakers, heels, sandals, formal shoes & more', '#F0FDF4', '#14532D', 'Amazon · Flipkart'),
+      ('cosmetics','✨', 'Cosmetics', 'Skincare, makeup, serums, sunscreen & more',   '#FFF7ED', '#7C2D12', 'Amazon · Flipkart · Nykaa'),
+    ] %}
+
+    {% for cat, icon, label, desc, bg, text, platforms in cats %}
+    <a href="{{ url_for('platform', category=cat) }}"
+       class="group card p-8 flex flex-col items-center text-center cursor-pointer hover:shadow-lg transition-all duration-300 hover:-translate-y-1 animate-fade-up"
+       style="animation-delay: {{ loop.index0 * 80 }}ms">
+      <div class="w-20 h-20 rounded-2xl flex items-center justify-center text-4xl mb-5 transition-transform group-hover:scale-110"
+           style="background:{{ bg }}">{{ icon }}</div>
+      <h3 class="text-xl font-display font-700 mb-2" style="color:{{ text }}">{{ label }}</h3>
+      <p class="text-slate-500 text-sm leading-relaxed mb-4">{{ desc }}</p>
+      <span class="text-xs font-medium px-3 py-1 rounded-full" style="background:{{ bg }};color:{{ text }}">
+        {{ platforms }}
+      </span>
+      <div class="mt-5 opacity-0 group-hover:opacity-100 transition text-sm font-semibold" style="color:{{ text }}">
+        Select →
+      </div>
+    </a>
+    {% endfor %}
+
+  </div>
+
+  <!-- User welcome note -->
+  <div class="mt-10 text-center text-sm text-slate-400">
+    Logged in as <strong class="text-slate-600">{{ name }}</strong> ·
+    <a href="{{ url_for('history') }}" class="text-brand-600 hover:underline">View your history</a>
+  </div>
+</div>
+
+{% endblock %}

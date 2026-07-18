@@ -1,0 +1,192 @@
+{% extends "base.html" %}
+{% block title %}Sign In / Register{% endblock %}
+{% block content %}
+
+
+<div class="min-h-screen flex">
+
+  <!-- LEFT PANEL -->
+  <div class="hidden lg:flex w-1/2 bg-brand-900 flex-col justify-between p-12 relative overflow-hidden">
+    <!-- decorative circles -->
+    <div class="absolute -top-20 -right-20 w-80 h-80 bg-blue-500 opacity-10 rounded-full"></div>
+    <div class="absolute -bottom-16 -left-16 w-64 h-64 bg-blue-300 opacity-10 rounded-full"></div>
+
+    <div class="relative">
+      <div class="flex items-center gap-3 mb-16">
+        <div class="w-10 h-10 bg-white/10 rounded-xl flex items-center justify-center">
+          <span class="text-white font-display font-bold">S</span>
+        </div>
+        <span class="text-white font-display font-bold text-2xl tracking-tight">ShopIQ</span>
+      </div>
+      <h1 class="text-white text-4xl font-display font-bold leading-tight mb-6">
+        AI-powered<br/>product<br/>recommendations
+      </h1>
+      <p class="text-blue-200 text-base leading-relaxed mb-10">
+        Choose a category, pick a platform, fill in your preferences — and we predict the perfect product for you.
+      </p>
+      <div class="space-y-4">
+        {% for item in [
+          ('👗', 'Cloth', 'Amazon & Flipkart'),
+          ('👟', 'Footwear', 'Amazon & Flipkart'),
+          ('✨', 'Cosmetics', 'Amazon, Flipkart & Nykaa'),
+        ] %}
+        <div class="flex items-center gap-4 bg-white/5 rounded-xl px-4 py-3">
+          <span class="text-2xl">{{ item[0] }}</span>
+          <div>
+            <div class="text-white font-semibold text-sm">{{ item[1] }}</div>
+            <div class="text-blue-300 text-xs">{{ item[2] }}</div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="relative text-blue-300 text-xs">
+      Parameters saved user-wise to <span class="text-white font-mono">data/submissions.xlsx</span>
+    </div>
+  </div>
+
+  <!-- RIGHT PANEL -->
+  <div class="flex-1 flex items-center justify-center p-6">
+    <div class="w-full max-w-md">
+
+      <!-- Tabs -->
+      <div class="flex bg-slate-100 rounded-xl p-1 mb-8" id="tabs">
+        <button onclick="switchTab('login')" id="tab-login"
+          class="flex-1 py-2.5 rounded-lg text-sm font-display font-semibold transition tab-btn active-tab">
+          Sign In
+        </button>
+        <button onclick="switchTab('register')" id="tab-register"
+          class="flex-1 py-2.5 rounded-lg text-sm font-display font-semibold transition tab-btn">
+          Create Account
+        </button>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <div id="panel-login" class="animate-fade-up">
+        <div class="mb-6">
+          <h2 class="text-2xl font-display font-bold text-ink">Welcome back</h2>
+          <p class="text-slate-500 text-sm mt-1">Sign in to your ShopIQ account</p>
+        </div>
+        <form method="POST">
+          <input type="hidden" name="mode" value="login"/>
+          <div class="space-y-4">
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1.5">Email address</label>
+              <input type="email" name="email" required placeholder="you@email.com"
+                class="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm bg-white transition"/>
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1.5">Password</label>
+              <div class="relative">
+                <input type="password" name="password" id="lpw" required placeholder="Your password"
+                  class="w-full border border-slate-200 rounded-xl px-4 py-3 pr-12 text-sm bg-white transition"/>
+                <button type="button" onclick="togglePwd('lpw',this)"
+                  class="absolute right-3 top-3 text-slate-400 hover:text-slate-600 text-lg px-1">👁</button>
+              </div>
+            </div>
+          </div>
+          <button type="submit" class="btn-primary w-full mt-6 text-center block">Sign in →</button>
+        </form>
+        <p class="text-center text-sm text-slate-500 mt-4">
+          No account? <button onclick="switchTab('register')" class="text-brand-600 font-semibold hover:underline">Register here</button>
+        </p>
+      </div>
+
+      <!-- REGISTER FORM -->
+      <div id="panel-register" class="animate-fade-up hidden">
+        <div class="mb-6">
+          <h2 class="text-2xl font-display font-bold text-ink">Create account</h2>
+          <p class="text-slate-500 text-sm mt-1">Join ShopIQ for personalised recommendations</p>
+        </div>
+        <form method="POST">
+          <input type="hidden" name="mode" value="register"/>
+          <div class="space-y-4">
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1.5">Full name</label>
+              <input type="text" name="name" required placeholder="Priya Sharma" maxlength="80"
+                class="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm bg-white transition"/>
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1.5">Email address</label>
+              <input type="email" name="email" required placeholder="you@email.com"
+                class="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm bg-white transition"/>
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1.5">Mobile <span class="font-normal text-slate-400">(optional)</span></label>
+              <input type="tel" name="phone" placeholder="10-digit number" maxlength="10"
+                class="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm bg-white transition"/>
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1.5">Password</label>
+              <div class="relative">
+                <input type="password" name="password" id="rpw" required placeholder="8+ chars, uppercase, number"
+                  class="w-full border border-slate-200 rounded-xl px-4 py-3 pr-12 text-sm bg-white transition"
+                  oninput="strengthCheck(this.value)"/>
+                <button type="button" onclick="togglePwd('rpw',this)"
+                  class="absolute right-3 top-3 text-slate-400 hover:text-slate-600 text-lg px-1">👁</button>
+              </div>
+              <!-- Strength bar -->
+              <div class="mt-2 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                <div id="strength-bar" class="h-full rounded-full transition-all duration-300" style="width:0%"></div>
+              </div>
+              <div class="flex gap-3 mt-2">
+                <span class="rule text-xs text-slate-400" id="r-len">8+ chars</span>
+                <span class="rule text-xs text-slate-400" id="r-up">Uppercase</span>
+                <span class="rule text-xs text-slate-400" id="r-num">Number</span>
+              </div>
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1.5">Confirm password</label>
+              <input type="password" name="password2" id="rpw2" required placeholder="Re-enter password"
+                class="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm bg-white transition"/>
+            </div>
+          </div>
+          <div class="flex items-start gap-2 mt-4 text-xs text-slate-500">
+            <input type="checkbox" required class="mt-0.5 accent-brand-900"/>
+            <span>I agree to the Terms of Service. My inputs will be stored in <strong>submissions.xlsx</strong> for personalisation.</span>
+          </div>
+          <button type="submit" class="btn-primary w-full mt-5 text-center block">Create account →</button>
+        </form>
+        <p class="text-center text-sm text-slate-500 mt-4">
+          Have an account? <button onclick="switchTab('login')" class="text-brand-600 font-semibold hover:underline">Sign in</button>
+        </p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+function switchTab(tab) {
+  ['login','register'].forEach(t => {
+    document.getElementById('panel-'+t).classList.toggle('hidden', t!==tab);
+    const btn = document.getElementById('tab-'+t);
+    if(t===tab){ btn.classList.add('bg-white','shadow-sm','text-brand-900'); btn.classList.remove('text-slate-500'); }
+    else       { btn.classList.remove('bg-white','shadow-sm','text-brand-900'); btn.classList.add('text-slate-500'); }
+  });
+}
+// init active tab
+switchTab('login');
+
+function togglePwd(id, btn) {
+  const i = document.getElementById(id);
+  i.type = i.type==='password' ? 'text' : 'password';
+  btn.textContent = i.type==='password' ? '👁' : '🙈';
+}
+
+function strengthCheck(pw) {
+  const rules = { len: pw.length>=8, up: /[A-Z]/.test(pw), num: /\d/.test(pw) };
+  const score = Object.values(rules).filter(Boolean).length;
+  const bar = document.getElementById('strength-bar');
+  const pct = score===0?0:score===1?33:score===2?66:100;
+  const colors = ['','#EF4444','#F59E0B','#22C55E'];
+  bar.style.width = pct+'%';
+  bar.style.background = colors[score]||'transparent';
+  ['len','up','num'].forEach((k,i) => {
+    const el = document.getElementById('r-'+k);
+    el.style.color = Object.values(rules)[i] ? '#16A34A' : '#94A3B8';
+  });
+}
+</script>
+{% endblock %}

@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Choose Platform — {{ category|title }}{% endblock %}
+{% block content %}
+
+<div class="max-w-3xl mx-auto px-6 py-16">
+
+  <!-- Back + steps -->
+  <div class="flex items-center justify-between mb-8">
+    <a href="{{ url_for('category') }}" class="flex items-center gap-2 text-sm text-slate-500 hover:text-ink transition font-medium">
+      ← Back
+    </a>
+    <div class="flex items-center gap-2">
+      <div class="step-dot active"></div>
+      <div class="h-px w-8 bg-slate-200"></div>
+      <div class="step-dot active"></div>
+      <div class="h-px w-8 bg-slate-200"></div>
+      <div class="step-dot"></div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <div class="text-center mb-12 animate-fade-up">
+    <div class="inline-flex items-center gap-2 bg-brand-50 text-brand-700 text-xs font-semibold px-3 py-1.5 rounded-full mb-4">
+      Step 2 of 3 · {{ category|title }}
+    </div>
+    <h1 class="text-4xl font-display font-bold text-ink mb-3">Where do you shop?</h1>
+    <p class="text-slate-500">Choose your preferred platform for {{ category }} recommendations</p>
+  </div>
+
+  <!-- Platform cards -->
+  <div class="grid grid-cols-1 sm:grid-cols-{% if platforms|length == 3 %}3{% else %}2{% endif %} gap-6 max-w-2xl mx-auto">
+
+    {% set platform_meta = {
+      'amazon':   {'icon': '🛒', 'color': '#FF9900', 'bg': '#FFF8ED', 'text': '#92400E', 'tagline': 'Fast delivery · Prime deals'},
+      'flipkart': {'icon': '📦', 'color': '#2874F0', 'bg': '#EFF6FF', 'text': '#1E3A5F', 'tagline': 'Best prices · SuperCoins'},
+      'nykaa':    {'icon': '💄', 'color': '#FC2779', 'bg': '#FFF0F5', 'text': '#831843', 'tagline': 'Beauty specialists'},
+    } %}
+
+    {% for plat in platforms %}
+    {% set m = platform_meta[plat] %}
+    <a href="{{ url_for('form', category=category, platform_name=plat) }}"
+       class="group card p-8 flex flex-col items-center text-center cursor-pointer hover:shadow-lg transition-all duration-300 hover:-translate-y-1 animate-fade-up"
+       style="animation-delay: {{ loop.index0 * 80 }}ms">
+      <div class="w-18 h-18 w-16 h-16 rounded-2xl flex items-center justify-center text-3xl mb-4 transition-transform group-hover:scale-110"
+           style="background:{{ m.bg }}">{{ m.icon }}</div>
+      <h3 class="text-xl font-display font-700 mb-1" style="color:{{ m.text }}">{{ plat|title }}</h3>
+      <p class="text-slate-500 text-xs mb-5">{{ m.tagline }}</p>
+      <span class="text-xs font-semibold px-3 py-1 rounded-full" style="background:{{ m.bg }};color:{{ m.text }}">
+        Shop on {{ plat|title }}
+      </span>
+      <div class="mt-4 opacity-0 group-hover:opacity-100 transition text-sm font-semibold" style="color:{{ m.text }}">
+        Continue →
+      </div>
+    </a>
+    {% endfor %}
+
+  </div>
+</div>
+
+{% endblock %}
